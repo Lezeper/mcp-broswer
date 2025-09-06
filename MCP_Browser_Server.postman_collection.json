@@ -1,0 +1,904 @@
+{
+  "info": {
+    "name": "MCP Browser Server",
+    "description": "Complete collection for testing MCP Browser Server REST API endpoints",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Server Info",
+      "item": [
+        {
+          "name": "Get Server Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "status"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Browser Lifecycle",
+      "item": [
+        {
+          "name": "Launch Browser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headless\": true,\n  \"viewportWidth\": 1920,\n  \"viewportHeight\": 1080\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/launch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "launch"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Launch Browser (Non-Headless)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headless\": false,\n  \"viewportWidth\": 1024,\n  \"viewportHeight\": 768\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/launch",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "launch"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Close Browser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/close",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "close"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Navigation",
+      "item": [
+        {
+          "name": "Navigate to HTTPBin HTML",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://httpbin.org/html\",\n  \"waitUntil\": \"load\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/navigate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "navigate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Navigate to Example.com",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"waitUntil\": \"networkidle0\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/navigate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "navigate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Navigate to Google",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://www.google.com\",\n  \"waitUntil\": \"load\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/navigate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "navigate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Content Extraction",
+      "item": [
+        {
+          "name": "Extract H1 Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"h1\",\n  \"format\": \"text\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/extract-text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "extract-text"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extract All Page Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"format\": \"text\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/extract-text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "extract-text"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Extract HTML",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"body\",\n  \"format\": \"html\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/extract-text",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "extract-text"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Screenshots",
+      "item": [
+        {
+          "name": "Take Full Page Screenshot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullPage\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/screenshot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "screenshot"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Take Viewport Screenshot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullPage\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/screenshot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "screenshot"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Screenshot Specific Element",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"h1\",\n  \"fullPage\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/screenshot",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "screenshot"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Page Interactions",
+      "item": [
+        {
+          "name": "Click Element",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"button\",\n  \"clickCount\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/click",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "click"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Double Click Element",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"button\",\n  \"clickCount\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/click",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "click"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Type Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"input[type='text']\",\n  \"text\": \"Hello World\",\n  \"delay\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/type",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "type"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Type Text with Delay",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"input[type='text']\",\n  \"text\": \"Slow typing...\",\n  \"delay\": 100\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/type",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "type"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Wait Conditions",
+      "item": [
+        {
+          "name": "Wait for Element to be Visible",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"h1\",\n  \"condition\": \"visible\",\n  \"timeout\": 5000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/wait-for",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "wait-for"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wait for Element to be Clickable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"selector\": \"button\",\n  \"condition\": \"clickable\",\n  \"timeout\": 10000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/wait-for",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "wait-for"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wait for Custom Condition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condition\": \"document.readyState === 'complete'\",\n  \"timeout\": 15000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/wait-for",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "wait-for"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "JavaScript Execution",
+      "item": [
+        {
+          "name": "Get Page Title",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"script\": \"return document.title;\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/evaluate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "evaluate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Page URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"script\": \"return window.location.href;\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/evaluate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "evaluate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Count Elements",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"script\": \"return document.querySelectorAll('*').length;\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/evaluate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "evaluate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scroll to Bottom",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"script\": \"window.scrollTo(0, document.body.scrollHeight); return 'Scrolled to bottom';\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/evaluate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "evaluate"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Cookie Management",
+      "item": [
+        {
+          "name": "Get All Cookies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/get-cookies",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "get-cookies"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Cookies for URL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://httpbin.org\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/browser/get-cookies",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "browser", "get-cookies"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Complete Workflows",
+      "item": [
+        {
+          "name": "🔄 Complete Google Search Workflow",
+          "item": [
+            {
+              "name": "1. Launch Browser",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"headless\": false,\n  \"viewportWidth\": 1280,\n  \"viewportHeight\": 720\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/launch",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "launch"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2. Navigate to Google",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://www.google.com\",\n  \"waitUntil\": \"networkidle0\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/navigate",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "navigate"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3. Type Search Query",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"selector\": \"input[name='q']\",\n  \"text\": \"MCP browser automation\",\n  \"delay\": 50\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/type",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "type"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4. Click Search Button",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"selector\": \"input[type='submit']\",\n  \"clickCount\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/click",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "click"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "5. Take Screenshot",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullPage\": true\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/screenshot",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "screenshot"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "6. Close Browser",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/close",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "close"]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "🔄 Web Scraping Workflow",
+          "item": [
+            {
+              "name": "1. Launch Headless Browser",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"headless\": true,\n  \"viewportWidth\": 1920,\n  \"viewportHeight\": 1080\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/launch",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "launch"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "2. Navigate to HTTPBin",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://httpbin.org/html\",\n  \"waitUntil\": \"load\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/navigate",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "navigate"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "3. Extract Page Title",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"selector\": \"h1\",\n  \"format\": \"text\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/extract-text",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "extract-text"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "4. Extract All Text",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"format\": \"text\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/extract-text",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "extract-text"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "5. Take Screenshot",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullPage\": true\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/screenshot",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "screenshot"]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "6. Close Browser",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/browser/close",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "browser", "close"]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
